@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 
-	"example.com/PriceCalculator/cmdmanager"
 	"example.com/PriceCalculator/filemanager"
 	"example.com/PriceCalculator/prices"
 )
@@ -16,6 +15,11 @@ func main() {
 		// cmdm := cmdmanager.New()
 
 		priceJob := prices.NewTaxIncludedPriceJob(fm, taxRate)
-		priceJob.Process()
+		err := priceJob.Process()
+
+		if err != nil {
+			fmt.Println("Could not process job")
+			fmt.Println(err)
+		}
 	}
 }
