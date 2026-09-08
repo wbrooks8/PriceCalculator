@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 
+	"example.com/PriceCalculator/cmdmanager"
 	"example.com/PriceCalculator/filemanager"
 	"example.com/PriceCalculator/prices"
 )
@@ -12,6 +13,8 @@ func main() {
 
 	for _, taxRate := range taxRates {
 		fm := filemanager.New("prices.txt", fmt.Sprintf("result_%.0f.json", taxRate*100))
+		// cmdm := cmdmanager.New()
+
 		priceJob := prices.NewTaxIncludedPriceJob(fm, taxRate)
 		priceJob.Process()
 	}
